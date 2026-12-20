@@ -19,5 +19,16 @@ fn main() {
     // 03: isolated replay
     let r3 = rpc_graphql::execute_query("{ ping }", 1, 1, true);
     assert(r3.ok && r3.depth == 1 && r3.fields == 1);
+    // diagnostic coverage
+    assert(rpc_graphql::graphql_diagnostic(0) == "ok");
+    assert(rpc_graphql::graphql_diagnostic(1) == "syntax_error_or_empty_selection");
+    assert(rpc_graphql::graphql_diagnostic(2) == "mutation_forbidden_readonly");
+    assert(rpc_graphql::graphql_diagnostic(3) == "query_depth_limit_exceeded");
+    assert(rpc_graphql::graphql_diagnostic(4) == "query_field_limit_exceeded");
+    assert(rpc_graphql::graphql_diagnostic(99) == "unknown_graphql_error");
+    assert(rpc_graphql::graphql_diagnostic(-1) == "unknown_graphql_error");
+    // edge coverage
+    let e4 = rpc_graphql::execute_query("query { a b c }", 2, 2, true);
+    assert(!e4.ok && e4.rc == 4 && rpc_graphql::graphql_diagnostic(e4.rc) == "query_field_limit_exceeded");
     print("E2E OK");
 }
