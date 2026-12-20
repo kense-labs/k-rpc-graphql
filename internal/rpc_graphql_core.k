@@ -1,4 +1,4 @@
-namespace core;
+namespace rpc_graphql_core;
 import std;
 
 fn is_ident(c: u8) -> bool {

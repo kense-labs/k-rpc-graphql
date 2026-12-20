@@ -1,6 +1,6 @@
 namespace rpc_graphql;
 import std;
-import .internal.core;
+import .internal.rpc_graphql_core;
 
 struct QueryExec {
     ok:          bool = false,
@@ -28,7 +28,7 @@ fn execute_query(
     var op_kind: i64 = 0;
     var max_d:   i64 = 0;
     var fcnt:    i64 = 0;
-    if max_depth < 1 || max_fields < 1 || !core::analyze_query(query_doc, op_kind, max_d, fcnt) {
+    if max_depth < 1 || max_fields < 1 || !rpc_graphql_core::analyze_query(query_doc, op_kind, max_d, fcnt) {
         return QueryExec { ok: false, rc: 1, .. };
     }
     let is_mut = op_kind == 2;
