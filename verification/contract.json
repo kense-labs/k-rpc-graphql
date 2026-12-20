@@ -1,0 +1,8 @@
+{
+  "scope": "GraphQL 查询解析与深度/字段复杂度治理：区分 query/mutation、括号平衡校验、最大嵌套深度与只读拦截。",
+  "domain": "查询/变更操作、嵌套深度 1..5、不平衡括号及只读模式组合。",
+  "mutant": [
+    "max_d > max_depth",
+    "max_d >= max_depth"
+  ]
+}
