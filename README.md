@@ -1,6 +1,6 @@
 # k-rpc-graphql
 
-K0466 · 查询执行器 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0466 · 查询执行器 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 GraphQL 查询解析与深度/字段复杂度治理：区分 query/mutation、括号平衡校验、最大嵌套深度与只读拦截。
 
@@ -11,7 +11,7 @@ GraphQL 查询解析与深度/字段复杂度治理：区分 query/mutation、�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import rpc_graphql;`：
 
 ```sh
-k add kense-labs/k-rpc-graphql --version "^0.1.0"
+k add kense-labs/k-rpc-graphql --version "^0.1.1"
 k lock
 k audit
 ```
