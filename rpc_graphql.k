@@ -10,7 +10,7 @@ struct QueryExec {
     fields:      i64  = 0,
 }
 
-fn graphql_diagnostic(rc: i64) -> const u8[:] {
+inline fn graphql_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "syntax_error_or_empty_selection"; }
     if rc == 2 { return "mutation_forbidden_readonly"; }
@@ -19,7 +19,7 @@ fn graphql_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_graphql_error";
 }
 
-fn execute_query(
+inline fn execute_query(
     query_doc:  const u8[:],
     max_depth:  i64,
     max_fields: i64,

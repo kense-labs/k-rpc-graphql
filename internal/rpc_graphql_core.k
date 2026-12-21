@@ -1,12 +1,12 @@
 namespace rpc_graphql_core;
 import std;
 
-fn is_ident(c: u8) -> bool {
+inline fn is_ident(c: u8) -> bool {
     return (c >= 97 && c <= 122) || (c >= 65 && c <= 90) || (c >= 48 && c <= 57) || c == 95;
 }
 
 // Parse query structure; returns op_kind (1=query, 2=mutation, 0=invalid), max_depth, field_count
-fn analyze_query(q: const u8[:], op_kind: i64&, max_depth: i64&, fields: i64&) -> bool {
+inline fn analyze_query(q: const u8[:], op_kind: i64&, max_depth: i64&, fields: i64&) -> bool {
     var i: i64 = 0;
     while i < q.len && (q[i] == 32 || q[i] == 10 || q[i] == 9) { i += 1; }
     if i >= q.len { return false; }
